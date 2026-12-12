@@ -1,0 +1,9 @@
+wefo_weather/app/data/
+*.sqlite
+*.sqlite-*
+*.bak
+*.old
+*.orig
+*.swp
+*~
+.DS_Store

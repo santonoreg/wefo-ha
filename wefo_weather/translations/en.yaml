@@ -1,0 +1,25 @@
+configuration:
+  language:
+    name: Language
+    description: Language of the page until you pick EN/ΕΛ at the top right.
+  location_name:
+    name: Location name
+    description: Optional. When empty, the name of the Home Assistant home zone is used.
+  latitude:
+    name: Latitude
+    description: Optional. Filled in together with the longitude it replaces the Home Assistant home location.
+  longitude:
+    name: Longitude
+    description: Optional. See Latitude.
+  elevation:
+    name: Elevation (m)
+    description: Optional. When empty, Home Assistant's elevation is used.
+  reliability_job:
+    name: Model reliability job
+    description: Every 24 hours the models are compared with real observations (METAR stations) for the reliability weighting. It does not train models. Switched off, every model counts the same.
+  poseidon:
+    name: POSEIDON model (HCMR)
+    description: Adds the Greek regional POSEIDON model to the comparison. The site's terms allow personal use.
+  google_weather_api_key:
+    name: Google Weather API key
+    description: Optional. Adds Google WeatherNext 3 as one more model.
