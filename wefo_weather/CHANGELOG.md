@@ -1,4 +1,7 @@
 # Changelog
 
+## 1.0.1
+- A Home Assistant elevation of 0 m (its default) is treated as "not set": the forecast then uses the terrain height of the weather model instead of correcting to sea level.
+
 ## 1.0.0
 - First release: the WeFO forecast page and the climate history for the Home Assistant home location, as a sidebar panel.

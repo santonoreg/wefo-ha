@@ -184,7 +184,12 @@ function home_location(): array
     $lat = $c['latitude'] ?? null; $lon = $c['longitude'] ?? null; $el = $c['elevation'] ?? null; $name = trim((string)($c['location_name'] ?? ''));
     if (!is_numeric($lat) || !is_numeric($lon)) {
         $ha = ha_core_config();
-        if ($ha) { $lat = $ha['latitude']; $lon = $ha['longitude']; if (!is_numeric($el)) $el = $ha['elevation'] ?? null; if ($name === '') $name = trim((string)($ha['location_name'] ?? '')); }
+        if ($ha) {
+            $lat = $ha['latitude']; $lon = $ha['longitude'];
+            // Home Assistant's default elevation of 0 m means "not set": then the weather model's own terrain height is used.
+            if (!is_numeric($el) && is_numeric($ha['elevation'] ?? null) && (float)$ha['elevation'] > 0) $el = $ha['elevation'];
+            if ($name === '') $name = trim((string)($ha['location_name'] ?? ''));
+        }
     }
     if (!is_numeric($lat) || !is_numeric($lon) || abs((float)$lat) > 90 || abs((float)$lon) > 180) {
         json_out(['error' => 'The home location is not known. Set it in Home Assistant (Settings > System > General) or fill in latitude and longitude in the app options.'], 503);
