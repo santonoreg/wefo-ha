@@ -36,7 +36,7 @@ function forecast_build(float $lat, float $lon, ?float $elev = null, bool $refre
 
 
     $pdo = db();
-    $key = "fc:$lat:$lon" . ($elev !== null ? ":e$elev" : '');
+    $key = "fc:" . substr(md5(implode(',', array_keys($CATALOG)) . ($POSEIDON_ON ? '+p' : '')), 0, 6) . ":$lat:$lon" . ($elev !== null ? ":e$elev" : '');   // the model list is part of the key
     if (!$refresh) {
         $st = $pdo->prepare('SELECT body, fetched_at FROM cache WHERE k = ?');
         $st->execute([$key]);
@@ -67,54 +67,6 @@ function forecast_build(float $lat, float $lon, ?float $elev = null, bool $refre
         }
         $c = $CATALOG[$id];
         if ($has) $providers[] = ['id' => $id, 'name' => $name, 'res' => $c['res'], 'area' => $c['area'], 'family' => $c['family'], 'hourly' => $h];
-    }
-
-    // Άμεσα από MET Norway (Yr) – ανεξάρτητος πάροχος με παγκόσμια κάλυψη
-    $yrBody = http_get("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=$lat&lon=$lon" . ($elev !== null ? "&altitude=$elev" : ''));
-    $yr = $yrBody ? json_decode($yrBody, true) : null;
-    if ($yr && !empty($yr['properties']['timeseries'])) {
-        $pts = [];
-        foreach ($yr['properties']['timeseries'] as $p) {
-            $pts[] = ['t' => strtotime($p['time']), 'd' => $p['data']];
-        }
-        $h = array_fill_keys($VARS, []);
-        $h['precip_6h_block'] = [];   // 1 = this hour's rain is a 6 h Yr total split evenly ("smeared"), not a real hourly value
-        $j = 0;
-        foreach ($time as $localStr) {
-            $t = strtotime($localStr . ' UTC') - $offset; // τοπική ώρα -> UTC
-            while ($j + 1 < count($pts) && $pts[$j + 1]['t'] <= $t) $j++;
-            $p = $pts[$j];
-            if ($t < $pts[0]['t'] || $t - $p['t'] > 6 * 3600) {
-                foreach ($VARS as $v) $h[$v][] = null;
-                $h['precip_6h_block'][] = 0;
-                continue;
-            }
-            $d = $p['d'];
-            $i = $d['instant']['details'];
-            $hasHour = isset($d['next_1_hours']);
-            $blk = $d['next_1_hours'] ?? $d['next_6_hours'] ?? null;
-            $prec = null; $smeared = 0;
-            if ($hasHour && $p['t'] === $t) $prec = $d['next_1_hours']['details']['precipitation_amount'] ?? null;
-            elseif (isset($d['next_6_hours']['details']['precipitation_amount'])) { $prec = $d['next_6_hours']['details']['precipitation_amount'] / 6; $smeared = 1; }
-            elseif ($hasHour) $prec = $d['next_1_hours']['details']['precipitation_amount'] ?? null;
-            $sym = $blk['summary']['symbol_code'] ?? null;
-            $h['temperature_2m'][] = $i['air_temperature'] ?? null;
-            $h['apparent_temperature'][] = null;
-            $h['precipitation'][] = $prec !== null ? round($prec, 2) : null;
-            $h['wind_speed_10m'][] = isset($i['wind_speed']) ? round($i['wind_speed'] * 3.6, 1) : null;
-            $h['wind_gusts_10m'][] = isset($i['wind_speed_of_gust']) ? round($i['wind_speed_of_gust'] * 3.6, 1) : null;
-            $h['wind_direction_10m'][] = $i['wind_from_direction'] ?? null;
-            $h['cloud_cover'][] = $i['cloud_area_fraction'] ?? null;
-            $h['relative_humidity_2m'][] = $i['relative_humidity'] ?? null;
-            $h['pressure_msl'][] = $i['air_pressure_at_sea_level'] ?? null;
-            $h['weather_code'][] = $sym ? yr_code($sym) : null;
-            $h['cape'][] = null;
-            $h['lifted_index'][] = null;
-            $h['convective_inhibition'][] = null;
-            $h['is_day'][] = null;
-            $h['precip_6h_block'][] = $prec !== null ? $smeared : 0;
-        }
-        $providers[] = ['id' => 'yr', 'name' => 'MET Norway / Yr', 'res' => '~1–9 km (ECMWF-based outside the Nordics)', 'area' => 'global', 'family' => 'ecmwf', 'derives_from' => 'ecmwf_ifs025', 'hourly' => $h];   // Yr is ECMWF-based outside the Nordics
     }
 
     // POSEIDON (HCMR): a separate regional model for the Mediterranean (see api/poseidon.php for what it is and the terms of use). Optional: any failure = no such provider.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.3
+- Removed the MET Norway / Yr provider (ECMWF data again over Greece). The forecast cache now follows the model list.
+
 ## 1.0.2
 - Only models that are good for Greece are used: JMA, CMA GRAPES, BOM ACCESS, KNMI, DMI and MET Norway were removed.
 

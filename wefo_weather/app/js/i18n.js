@@ -237,7 +237,6 @@ const I18N = {
     'mi.gem_seamless': 'Global · strongest in Canada and North America',
     'mi.meteofrance_seamless': 'Europe · ideal for France and Western Europe (AROME/ARPEGE)',
     'mi.ukmo_seamless': 'Global · ideal for the UK and Northern Europe',
-    'mi.yr': 'Global · ideal for Norway and Scandinavia',
     'mi.google_weathernext': 'Global · Google DeepMind\'s AI model (WeatherNext 3) · optional, needs your own Google Cloud API key (see README)',
 
     'cat.clear': 'Clear', 'cat.partly': 'Partly cloudy', 'cat.cloudy': 'Overcast', 'cat.fog': 'Fog', 'cat.drizzle': 'Drizzle',
@@ -495,7 +494,6 @@ const I18N = {
     'mi.gem_seamless': 'Παγκόσμιο · ισχυρότερο σε Καναδά και Β. Αμερική',
     'mi.meteofrance_seamless': 'Ευρώπη · ιδανικό για Γαλλία και Δυτική Ευρώπη (AROME/ARPEGE)',
     'mi.ukmo_seamless': 'Παγκόσμιο · ιδανικό για Βρετανία και Βόρεια Ευρώπη',
-    'mi.yr': 'Παγκόσμιο · ιδανικό για Νορβηγία και Σκανδιναβία',
     'mi.google_weathernext': 'Παγκόσμιο · το μοντέλο AI του Google DeepMind (WeatherNext 3) · προαιρετικό, χρειάζεται δικό σου κλειδί Google Cloud API (δες το README)',
 
     'cat.clear': 'Αίθριος', 'cat.partly': 'Λίγες νεφώσεις', 'cat.cloudy': 'Συννεφιά', 'cat.fog': 'Ομίχλη', 'cat.drizzle': 'Ψιχάλες',
