@@ -18,6 +18,9 @@
 //   source   where the data comes from when it is NOT the Open-Meteo forecast API (api/forecast.php fetches those itself; 'poseidon' = api/poseidon.php)
 //   use      small subsets: astro (api/astro.php, api/skypoints.php), trip (api/tripweather.php)
 //
+// Only models that are good for Greece are listed. Left out on purpose: JMA, CMA GRAPES and BOM ACCESS (global but built for East Asia / Australia; lowest
+// scores at the Greek METAR stations) and KNMI, DMI and MET Norway (north-European domains: over Greece they only return ECMWF again, i.e. a double count).
+//
 // Adding a model: confirm first with a real Open-Meteo call that it returns data for Greece.
 return [
     'ecmwf_aifs025_single' => ['name' => 'ECMWF AIFS (AI)', 'res' => '0.25° (~25 km)', 'area' => 'global', 'region' => null, 'family' => 'ecmwf', 'fallback' => null, 'verify' => true, 'use' => ['trip']],
@@ -30,13 +33,7 @@ return [
     'gem_seamless'         => ['name' => 'Environment Canada GEM', 'res' => '2.5–15 km', 'area' => 'global (finer over North America)', 'region' => null, 'family' => 'gem', 'fallback' => null, 'verify' => true, 'use' => ['trip']],
     'meteofrance_seamless' => ['name' => 'Météo-France', 'res' => '1.3–25 km', 'area' => 'global (AROME over France / W. Europe)', 'region' => null, 'family' => 'arpege', 'fallback' => null, 'verify' => true, 'use' => ['trip']],
     'ukmo_seamless'        => ['name' => 'UK Met Office', 'res' => '2–10 km', 'area' => 'global (UKV over the UK)', 'region' => null, 'family' => 'ukmo', 'fallback' => null, 'verify' => true, 'use' => ['trip']],
-    'jma_seamless'         => ['name' => 'JMA (Japan)', 'res' => '5–55 km', 'area' => 'global (finer over Japan)', 'region' => null, 'family' => 'jma', 'fallback' => null, 'verify' => true, 'use' => []],
-    'cma_grapes_global'    => ['name' => 'CMA GRAPES (China)', 'res' => '0.15° (~15 km)', 'area' => 'global', 'region' => null, 'family' => 'cma', 'fallback' => null, 'verify' => true, 'use' => []],
-    'bom_access_global'    => ['name' => 'BOM ACCESS (Australia)', 'res' => '0.15° (~15 km)', 'area' => 'global', 'region' => null, 'family' => 'bom', 'fallback' => null, 'verify' => true, 'use' => []],
     // HCMR's POSEIDON weather system (SKIRON/Eta, 5 km, own assimilation; GFS boundaries). Not in Open-Meteo: api/poseidon.php reads the point endpoint of the website's map
     // (see the notes there: undocumented, personal-use terms). It is not scored by the verification (no archive of its forecasts), so it counts with weight 1.
     'poseidon_meteo'       => ['name' => 'POSEIDON (HCMR)', 'res' => '~5 km (1/20°), 3-hourly', 'area' => 'Mediterranean, Europe, N. Africa (HCMR SKIRON/Eta)', 'region' => [28.0, 48.0, -12.0, 42.0], 'family' => 'skiron', 'fallback' => null, 'verify' => false, 'use' => [], 'source' => 'poseidon'],
-    'knmi_seamless'        => ['name' => 'KNMI (Netherlands)', 'res' => '2 km (Harmonie), then ECMWF', 'area' => 'NW Europe', 'region' => [46.0, 58.0, -6.0, 12.0], 'family' => 'knmi', 'fallback' => 'ecmwf', 'verify' => true, 'use' => []],
-    'dmi_seamless'         => ['name' => 'DMI (Denmark)', 'res' => '2 km (Harmonie), then ECMWF', 'area' => 'Northern Europe', 'region' => [49.0, 66.0, -12.0, 25.0], 'family' => 'dmi', 'fallback' => 'ecmwf', 'verify' => true, 'use' => []],
-    'metno_seamless'       => ['name' => 'MET Norway (Nordic)', 'res' => '1 km, then ECMWF', 'area' => 'Nordic countries', 'region' => [54.0, 72.0, 0.0, 35.0], 'family' => 'metno', 'fallback' => 'ecmwf', 'verify' => true, 'use' => []],
 ];
