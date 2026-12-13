@@ -1407,22 +1407,9 @@ document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('clic
 applyStaticI18n();
 
 
-/* ================= Theme (light / dark) ================= */
-const sysDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-const effectiveTheme = () => document.documentElement.getAttribute('data-theme') || (sysDark && sysDark.matches ? 'dark' : 'light');
-const syncThemeBtn = () => $('themeBtn').classList.toggle('is-dark', effectiveTheme() === 'dark');
-$('themeBtn').addEventListener('click', () => {
-  const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('wefo.theme', next); } catch (e) { /* ignore */ }
-  syncThemeBtn();
-});
-if (sysDark && sysDark.addEventListener) sysDark.addEventListener('change', () => { syncThemeBtn(); });
-syncThemeBtn();
-
 $('brandIcon').innerHTML = WI.svg(2, false);
 
-/* Settings (which models are on, weighting, bias correction, language, theme) live in this browser's localStorage. */
+/* Settings (which models are on, weighting, bias correction, language) live in this browser's localStorage. */
 const Prefs = { save() { /* localStorage is written by the callers */ } };
 async function startApp() {
   let h;

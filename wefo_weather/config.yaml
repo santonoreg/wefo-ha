@@ -1,5 +1,5 @@
 name: WeFO Καιρός
-version: "1.0.3"
+version: "1.0.4"
 slug: wefo_weather
 description: Πρόγνωση καιρού ώρα με την ώρα από πολλά μοντέλα για το σπίτι σου, με πιθανότητες από τη συμφωνία των μοντέλων και ιστορικό κλίματος
 url: https://github.com/santonoreg/wefo-ha

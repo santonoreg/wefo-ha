@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.4
+- Orion look, to match the Home Assistant Orion theme: one dark theme (the light / dark switch is gone), slate-blue page, cyan accents and glowing cards.
+
 ## 1.0.3
 - Removed the MET Norway / Yr provider (ECMWF data again over Greece). The forecast cache now follows the model list.
 
